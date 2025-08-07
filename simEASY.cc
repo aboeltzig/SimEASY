@@ -44,6 +44,8 @@
 #include "G4UItcsh.hh"
 #include "G4VModularPhysicsList.hh"
 #include "G4EmLivermorePhysics.hh"
+#include "G4DecayPhysics.hh"
+#include "G4RadioactiveDecayPhysics.hh"
 #include "Randomize.hh"
 #include "G4ScoringManager.hh"
 
@@ -131,6 +133,8 @@ int main( int argc, char *argv[])
 
   auto physicsList = new G4VModularPhysicsList();
   physicsList->RegisterPhysics(new G4EmLivermorePhysics());
+  physicsList->RegisterPhysics(new G4DecayPhysics()); // Needed for 60Co decay (DEBUGGING)
+  physicsList->RegisterPhysics(new G4RadioactiveDecayPhysics()); // Needed for 60Co decay (DEBUGGING)
   runManager->SetUserInitialization(physicsList);
 
   auto actionInitialization = new ActionInitialization(&levels, databin);

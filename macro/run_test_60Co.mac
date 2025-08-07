@@ -1,0 +1,6 @@
+/analysis/setFileName test_60Co.root
+
+/run/initialize
+
+#/tracking/verbose 1
+/run/beamOn 10000
